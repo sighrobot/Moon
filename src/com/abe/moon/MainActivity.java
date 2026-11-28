@@ -47,7 +47,8 @@ public class MainActivity extends Activity {
         //Moon m = new Moon(this);
         //setContentView(m);
         
-        System.out.println(getGPS()[0] + ", " + getGPS()[1]);
+        double[] gps = getGPS();
+        System.out.println(gps[0] + ", " + gps[1]);
         
         moon = (Moon) findViewById(R.id.moon1);
         todayButton = (Button) findViewById(R.id.button1);
@@ -102,6 +103,7 @@ public class MainActivity extends Activity {
         		            mHandler.postDelayed(mAction, 25);
         		            break;
         		        case MotionEvent.ACTION_UP:
+        		        case MotionEvent.ACTION_CANCEL:
         		        	leftButton.setBackgroundColor(0xff222222);
         		            if (mHandler == null) return true;
         		            mHandler.removeCallbacks(mAction);
@@ -139,6 +141,7 @@ public class MainActivity extends Activity {
         		            mHandler.postDelayed(mAction, 25);
         		            break;
         		        case MotionEvent.ACTION_UP:
+        		        case MotionEvent.ACTION_CANCEL:
         		        	rightButton.setBackgroundColor(0xff222222);
         		            if (mHandler == null) return true;
         		            mHandler.removeCallbacks(mAction);
@@ -231,7 +234,11 @@ public class MainActivity extends Activity {
     	 Location l = null;
 
     	 for (int i=providers.size()-1; i>=0; i--) {
-    	  l = lm.getLastKnownLocation(providers.get(i));
+    	  try {
+    	   l = lm.getLastKnownLocation(providers.get(i));
+    	  } catch (SecurityException e) {
+    	   continue;
+    	  }
     	  if (l != null) break;
     	 }
 
